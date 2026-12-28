@@ -12,4 +12,4 @@ Con una sólida base en la administración de sistemas y la automatización de p
 
 Más allá de las herramientas, destaco por un enfoque pragmático para resolver incidencias, facilidad para trabajar en equipo y una mentalidad de mejora continua que me permite adaptarme con rapidez a nuevos retos técnicos.
 
-[📄 **Descarga mi CV**](/CV-Ferran.pdf)
+[📄 **Descarga mi CV**](/CV-FerranG.pdf)
