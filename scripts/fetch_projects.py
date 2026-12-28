@@ -1,4 +1,3 @@
-cat << 'EOF' > scripts/fetch_projects.py
 import base64
 import json
 import re
@@ -75,4 +74,3 @@ with open("data/projects.json", "w", encoding="utf-8") as f:
     json.dump(projects, f, ensure_ascii=False, indent=2)
 
 print(f"Generado data/projects.json con {len(projects)} proyecto(s).")
-EOF
