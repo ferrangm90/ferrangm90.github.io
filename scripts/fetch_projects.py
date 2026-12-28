@@ -1,5 +1,6 @@
 import base64
 import json
+import os
 import re
 import urllib.request
 
@@ -7,6 +8,10 @@ USERNAME = "ferrangm90"
 TOPIC = "portfolio"
 URL = f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=updated"
 HEADERS = {"Accept": "application/vnd.github+json", "User-Agent": "hugo-portfolio-sync"}
+
+token = os.environ.get("GITHUB_TOKEN")
+if token:
+    HEADERS["Authorization"] = f"Bearer {token}"
 
 
 def fetch_readme_summary(repo_name, max_chars=260):
@@ -19,7 +24,7 @@ def fetch_readme_summary(repo_name, max_chars=260):
     except Exception:
         return None
 
-   
+    # Limpiar bloques de código, imágenes, badges y encabezados
     text = re.sub(r"```[\s\S]*?```", "", raw_md)
     lines = []
     for line in text.splitlines():
@@ -28,7 +33,6 @@ def fetch_readme_summary(repo_name, max_chars=260):
             continue
         if line.startswith(("#", "![", "[![", "---", "***", ">", "|")):
             continue
-        
         line = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", line)
         line = re.sub(r"[*_`]", "", line)
         if len(line) > 15:
@@ -59,7 +63,6 @@ for repo in repos:
     visible_tags = [t for t in topics if t != TOPIC]
     if not visible_tags and repo.get("language"):
         visible_tags = [repo["language"]]
-
 
     description = fetch_readme_summary(repo["name"]) or repo.get("description") or "Sin descripción."
 
