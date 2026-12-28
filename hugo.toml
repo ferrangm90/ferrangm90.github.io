@@ -1,0 +1,42 @@
+title = "Ferran | SysAdmin & DevOps"
+baseURL = "https://ferrangm90.github.io/"
+theme = "hugo-resume"
+locale = "es"
+
+[params]
+  firstName = "Ferran"
+  lastName = "Giménez"
+  address = "Vilafranca del Penedés, Barcelona, España"
+  email = "ferrangm90@gmail.com"
+  profileImage = "img/perfil.png"
+  favicon = "/favicon.ico"
+  showQr = false
+  showContact = false
+  showSkills = true
+  showEducation = true
+  showExperience = true
+  showProjects = true
+  sections = ["skills", "experience", "education", "contact"]
+  showPublications = false
+  showOpenSource = false
+  showBlog = false
+  showCreations = false
+  customCSS = ["css/custom.css"]
+
+  [[params.handles]]
+    name = "LinkedIn"
+    link = "https://www.linkedin.com/in/ferrangimenezmonago/"
+
+  [[params.handles]]
+    name = "GitHub"
+    link = "https://github.com/ferrangm90"
+
+[params.google]
+  [params.google.analytics]
+    trackerID = ""
+
+[outputs]
+  home = ["HTML", "JSON"]
+
+[taxonomies]
+  tag = "tags"

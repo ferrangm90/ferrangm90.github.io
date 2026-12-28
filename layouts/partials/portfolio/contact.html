@@ -1,0 +1,33 @@
+<section class="resume-section p-3 p-lg-5 d-flex flex-column" id="contact">
+  <div class="my-auto">
+    <h2 class="mb-5">Contact</h2>
+    <ul class="fa-ul mb-0">
+      <li class="mb-3">
+        <span class="fa-li"><i class="fas fa-envelope"></i></span>
+        <strong>Email:</strong>
+        <a href="mailto:{{ .Params.email }}">{{ .Params.email }}</a>
+      </li>
+      {{ range .Params.handles }}
+      <li class="mb-3">
+        <span class="fa-li">
+          {{ if eq (lower .name) "linkedin" }}
+            <i class="fab fa-linkedin"></i>
+          {{ else if eq (lower .name) "github" }}
+            <i class="fab fa-github"></i>
+          {{ else }}
+            <i class="fas fa-link"></i>
+          {{ end }}
+        </span>
+        <strong>{{ .name }}:</strong>
+        <a href="{{ .link }}" target="_blank" rel="noopener noreferrer">{{ .link }}</a>
+      </li>
+      {{ end }}
+      {{ with .Params.address }}
+      <li class="mb-3">
+        <span class="fa-li"><i class="fas fa-map-marker-alt"></i></span>
+        <strong>Ubicación:</strong> {{ . }}
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+[
+  {
+    "role": "Operador informático",
+    "company": "Econocom · Jornada completa · Híbrido",
+    "summary": "Operación de sistemas y soporte a infraestructura en entorno 24x7 para cliente internacional (Mango).\n\n- **Monitorización y alertas:** Supervisión continua de servicios e infraestructura, seguimiento de alertas y control de disponibilidad.\n- **Gestión de incidencias (ITSM):** Análisis, priorización y escalado de tickets y peticiones, coordinando intervenciones con equipos internos y proveedores externos.\n- **Accesos e identidades:** Administración de usuarios, credenciales y permisos en entornos corporativos.\n- **Automatización y operación:** Ejecución de playbooks y tareas automatizadas, lanzamiento de procesos de integración/RPA y mantenimiento de documentación técnica.\n\n**Stack:** Active Directory | Ansible | AWX | Checkmk | Jira | Confluence | MuleSoft (operación) | UiPath (operación) | Entorno 24x7",
+    "range": "dic. 2025 - may. 2026 · 6 meses"
+  },
+  {
+    "role": "Técnico de soporte",
+    "company": "Maya Systems · Jornada completa · Presencial",
+    "summary": "Administración de sistemas y soporte técnico en entorno multicliente (MSP).\n\n- **Soporte N1/N2:** Resolución de incidencias presenciales y en remoto.\n- **Sistemas, virtualización y Cloud:** Gestión de servidores, entornos virtualizados y administración de tenants cloud (identidades, accesos, almacenamiento colaborativo y migraciones de correo).\n- **Redes y seguridad:** Configuración de firewalls, VPNs, redes corporativas y antivirus centralizado.\n- **Backups y monitorización:** Control diario de la infraestructura y verificación de copias de seguridad.\n- **Automatización y documentación:** Desarrollo de scripts para agilizar tareas repetitivas y documentación de procesos técnicos.\n\n**Stack:** Active Directory | Azure | Microsoft 365 | Exchange Online | Ubuntu Server | Windows Server | Windows 10/11 | Proxmox | Hyper-V | pfSense | OpenVPN | ZeroTier | Kaspersky | Jotelulu | Atera | Veeam | Acronis | TeamViewer | AnyDesk | Confluence | PowerShell",
+    "range": "oct. 2024 - dic. 2025 · 1 año 3 meses"
+  }
+]

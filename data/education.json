@@ -1,0 +1,20 @@
+[
+  {
+    "school": "KeepCoding",
+    "degree": "DevOps & Cloud Computing",
+    "major": "Formación práctica orientada a la administración de sistemas, automatización de procesos y entornos Cloud & DevOps. Diseño de arquitecturas en la nube, despliegue y orquestación de microservicios, creación de pipelines CI/CD y monitorización de infraestructuras. Stack: AWS | Azure | GCP | Terraform | Ansible | Docker | Kubernetes | Jenkins | Argo CD | GitHub | Prometheus | Grafana",
+    "range": "nov. 2026 – may. 2027"
+  },
+  {
+    "school": "KeepCoding",
+    "degree": "Programación Full Stack Junior",
+    "major": "Bootcamp intensivo de fundamentos de programación y pensamiento computacional. Lógica, estructuras de control, programación orientada a objetos (POO) y funcional, persistencia de datos (ficheros, CSV y SQL), testing automático, arquitectura de software, introducción al desarrollo web y control de versiones con Git y GitHub. Stack: Python | JavaScript | SQL | Git | GitHub",
+    "range": "may. 2026 – oct. 2026"
+  },
+  {
+    "school": "INS Joaquim Mir",
+    "degree": "CFGS Administración de Sistemas Informáticos en Red (ASIR)",
+    "major": "Nota: 8,46. Formación técnica en configuración, administración y mantenimiento de sistemas informáticos y redes. Implantación y administración de sistemas operativos, planificación de redes, servicios de red e internet, seguridad y alta disponibilidad, gestión de bases de datos, implantación de aplicaciones web, lenguajes de marcas y fundamentos de hardware.",
+    "range": "sept. 2023 – jun. 2025"
+  }
+]

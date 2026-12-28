@@ -1,0 +1,57 @@
+[
+  {
+    "grouping": "Cloud & DevOps",
+    "skills": [
+      "AWS",
+      "Azure",
+      "GCP",
+      "Terraform",
+      "Ansible",
+      "Docker",
+      "Kubernetes",
+      "Jenkins",
+      "Argo CD",
+      "Git",
+      "GitHub",
+      "Jotelulu"
+    ]
+  },
+  {
+    "grouping": "Sistemas & Virtualización",
+    "skills": [
+      "Proxmox",
+      "Hyper-V",
+      "Ubuntu Server",
+      "Windows Server",
+      "Windows 10/11",
+      "Active Directory",
+      "Microsoft 365"
+    ]
+  },
+  {
+    "grouping": "Redes, Seguridad & Backups",
+    "skills": [
+      "Veeam",
+      "Acronis",
+      "Fortinet",
+      "OpenVPN",
+      "ZeroTier",
+      "Kaspersky"
+    ]
+  },
+  {
+    "grouping": "Monitorización, Automatización & ITSM",
+    "skills": [
+      "Prometheus",
+      "Grafana",
+      "Checkmk",
+      "PowerShell",
+      "Bash",
+      "Python",
+      "JavaScript",
+      "Go",
+      "Jira",
+      "Atera"
+    ]
+  }
+]
