@@ -14,7 +14,7 @@ if token:
     HEADERS["Authorization"] = f"Bearer {token}"
 
 
-def fetch_readme_summary(repo_name, max_chars=260):
+def fetch_readme(repo_name, max_chars=260):
     readme_url = f"https://api.github.com/repos/{USERNAME}/{repo_name}/readme"
     try:
         req = urllib.request.Request(readme_url, headers=HEADERS)
@@ -22,9 +22,9 @@ def fetch_readme_summary(repo_name, max_chars=260):
             data = json.loads(resp.read().decode("utf-8"))
         raw_md = base64.b64decode(data["content"]).decode("utf-8", errors="ignore")
     except Exception:
-        return None
+        return None, ""
 
-    # Limpiar bloques de código, imágenes, badges y encabezados
+    # Resumen corto (3 líneas aprox.) sin Markdown
     text = re.sub(r"```[\s\S]*?```", "", raw_md)
     lines = []
     for line in text.splitlines():
@@ -40,12 +40,11 @@ def fetch_readme_summary(repo_name, max_chars=260):
         if len(" ".join(lines)) >= max_chars:
             break
 
-    summary = " ".join(lines)
-    if not summary:
-        return None
-    if len(summary) > max_chars:
+    summary = " ".join(lines) or None
+    if summary and len(summary) > max_chars:
         summary = summary[:max_chars].rsplit(" ", 1)[0] + "..."
-    return summary
+
+    return summary, raw_md
 
 
 req = urllib.request.Request(URL, headers=HEADERS)
@@ -64,12 +63,14 @@ for repo in repos:
     if not visible_tags and repo.get("language"):
         visible_tags = [repo["language"]]
 
-    description = fetch_readme_summary(repo["name"]) or repo.get("description") or "Sin descripción."
+    summary, raw_readme = fetch_readme(repo["name"])
+    description = summary or repo.get("description") or "Sin descripción."
 
     projects.append({
         "title": repo["name"],
         "link": repo["html_url"],
         "description": description,
+        "readme": raw_readme,
         "tags": visible_tags
     })
 

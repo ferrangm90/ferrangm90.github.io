@@ -1,0 +1,173 @@
+/* === Tarjetas de proyectos estilo DevOps / Terminal === */
+.project-card {
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+  border-color: #bd5d38;
+}
+
+.project-card-header {
+  background-color: #1e2227;
+  color: #8b949e;
+  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid #30363d;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.78rem;
+}
+
+.project-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-red { background-color: #ff5f56; }
+.dot-yellow { background-color: #ffbd2e; }
+.dot-green { background-color: #27c93f; }
+
+.project-path {
+  color: #c9d1d9;
+  opacity: 0.85;
+}
+
+.project-prompt {
+  color: #bd5d38;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.project-title-link {
+  color: #343a40;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.project-title-link:hover {
+  color: #bd5d38;
+  text-decoration: none;
+}
+
+.project-desc {
+  color: #57606a;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-tag {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.74rem;
+  background-color: #f4f6f8;
+  color: #24292f;
+  border: 1px solid #d0d7de;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.project-footer {
+  border-color: #eaecef !important;
+}
+
+.project-repo-btn {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #bd5d38;
+  text-decoration: none;
+}
+
+.project-repo-btn:hover {
+  color: #824027;
+  text-decoration: underline;
+}
+
+/* === Desplegable README.md en tarjetas de proyectos === */
+.project-readme-summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #bd5d38;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-readme-summary::-webkit-details-marker {
+  display: none;
+}
+
+.readme-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.project-readme-details[open] .readme-arrow {
+  transform: rotate(90deg);
+}
+
+.project-readme-body {
+  background-color: #f8f9fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #24292f;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.project-readme-body h1,
+.project-readme-body h2,
+.project-readme-body h3 {
+  font-size: 1.05rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.project-readme-body pre {
+  background-color: #1e2227;
+  color: #e6edf3;
+  padding: 0.75rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+}
+
+.project-readme-body code {
+  background-color: rgba(175, 184, 193, 0.2);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.project-readme-body pre code {
+  background: none;
+  padding: 0;
+}
