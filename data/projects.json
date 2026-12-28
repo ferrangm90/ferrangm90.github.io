@@ -1,18 +1,1 @@
-[
-  {
-    "title": "Aplicación web de búsqueda de películas y comentarios con FastAPI y SQLite",
-    "link": "https://github.com/ferrangm90/proyecto_final",
-    "image": "",
-    "description": "Web que realiza búsquedas de películas consumiendo la API externa de OMDb, visualiza los detalles completos de cada título y gestiona comentarios y calificaciones guardadas en una base de datos local SQLite, el proyecto sigue el patrón MVC",
-    "tags": ["FastAPI", "Python", "SQLite", "Bootstrap", "JavaScript"],
-    "featured": true
-  },
-  {
-    "title": "Conecta 4",
-    "link": "https://github.com/ferrangm90/juego_conecta",
-    "image": "",
-    "description": "Este repositorio contiene una implementación del clásico juego Conecta 4 desarrollada íntegramente en Python. El proyecto está diseñado con un enfoque en la Programación Orientada a Objetos (POO), la aplicación de buenas prácticas y el diseño de una Inteligencia Artificial para la toma de decisiones.",
-    "tags": ["Python", "Docker", "CI/CD"],
-    "featured": true
-  }
-]
+[]
