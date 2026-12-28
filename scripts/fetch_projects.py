@@ -14,7 +14,7 @@ if token:
     HEADERS["Authorization"] = f"Bearer {token}"
 
 
-def fetch_readme(repo_name, max_chars=260):
+def fetch_readme(repo_name):
     readme_url = f"https://api.github.com/repos/{USERNAME}/{repo_name}/readme"
     try:
         req = urllib.request.Request(readme_url, headers=HEADERS)
@@ -24,27 +24,18 @@ def fetch_readme(repo_name, max_chars=260):
     except Exception:
         return None, ""
 
-    # Resumen corto (3 líneas aprox.) sin Markdown
-    text = re.sub(r"```[\s\S]*?```", "", raw_md)
-    lines = []
-    for line in text.splitlines():
-        line = line.strip()
-        if not line:
+    
+    lines = raw_md.splitlines()
+    title = None
+    body_lines = []
+    for line in lines:
+        if title is None and re.match(r"^#\s+", line.strip()):
+            title = re.sub(r"^#\s+", "", line.strip())
             continue
-        if line.startswith(("#", "![", "[![", "---", "***", ">", "|")):
-            continue
-        line = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", line)
-        line = re.sub(r"[*_`]", "", line)
-        if len(line) > 15:
-            lines.append(line)
-        if len(" ".join(lines)) >= max_chars:
-            break
+        body_lines.append(line)
 
-    summary = " ".join(lines) or None
-    if summary and len(summary) > max_chars:
-        summary = summary[:max_chars].rsplit(" ", 1)[0] + "..."
-
-    return summary, raw_md
+    body_md = "\n".join(body_lines).strip()
+    return title, body_md
 
 
 req = urllib.request.Request(URL, headers=HEADERS)
@@ -63,14 +54,14 @@ for repo in repos:
     if not visible_tags and repo.get("language"):
         visible_tags = [repo["language"]]
 
-    summary, raw_readme = fetch_readme(repo["name"])
-    description = summary or repo.get("description") or "Sin descripción."
+    readme_title, readme_body = fetch_readme(repo["name"])
+    title = readme_title or repo["name"]
+    readme_content = readme_body or repo.get("description") or "Sin descripción."
 
     projects.append({
-        "title": repo["name"],
+        "title": title,
         "link": repo["html_url"],
-        "description": description,
-        "readme": raw_readme,
+        "readme": readme_content,
         "tags": visible_tags
     })
 

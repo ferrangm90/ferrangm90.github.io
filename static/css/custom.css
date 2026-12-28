@@ -9,7 +9,7 @@
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
   border-color: #bd5d38;
 }
@@ -61,14 +61,75 @@
   text-decoration: none;
 }
 
-.project-desc {
-  color: #57606a;
+/* === README.md directo con recorte a 3-4 líneas y botón desplegable === */
+.project-readme-body {
   font-size: 0.92rem;
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+  line-height: 1.55;
+  color: #24292f;
+  position: relative;
+}
+
+.project-readme-body.collapsed {
+  max-height: 6.2em; /* ~3-4 líneas */
   overflow: hidden;
+}
+
+.project-readme-body.collapsed::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.2em;
+  background: linear-gradient(transparent, #ffffff);
+  pointer-events: none;
+}
+
+.project-readme-body h1,
+.project-readme-body h2,
+.project-readme-body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+  color: #343a40;
+}
+
+.project-readme-body pre {
+  background-color: #1e2227;
+  color: #e6edf3;
+  padding: 0.75rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+}
+
+.project-readme-body code {
+  background-color: rgba(175, 184, 193, 0.2);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.project-readme-body pre code {
+  background: none;
+  padding: 0;
+}
+
+.project-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #bd5d38;
+}
+
+.project-toggle-btn:hover {
+  color: #824027;
+  text-decoration: underline;
 }
 
 .project-tags {
@@ -102,72 +163,4 @@
 .project-repo-btn:hover {
   color: #824027;
   text-decoration: underline;
-}
-
-/* === Desplegable README.md en tarjetas de proyectos === */
-.project-readme-summary {
-  cursor: pointer;
-  list-style: none;
-  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #bd5d38;
-  user-select: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.project-readme-summary::-webkit-details-marker {
-  display: none;
-}
-
-.readme-arrow {
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-.project-readme-details[open] .readme-arrow {
-  transform: rotate(90deg);
-}
-
-.project-readme-body {
-  background-color: #f8f9fa;
-  border: 1px solid #d0d7de;
-  border-radius: 6px;
-  padding: 1rem 1.25rem;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: #24292f;
-  max-height: 500px;
-  overflow-y: auto;
-}
-
-.project-readme-body h1,
-.project-readme-body h2,
-.project-readme-body h3 {
-  font-size: 1.05rem;
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.project-readme-body pre {
-  background-color: #1e2227;
-  color: #e6edf3;
-  padding: 0.75rem;
-  border-radius: 6px;
-  overflow-x: auto;
-  font-size: 0.82rem;
-}
-
-.project-readme-body code {
-  background-color: rgba(175, 184, 193, 0.2);
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  font-size: 0.85em;
-}
-
-.project-readme-body pre code {
-  background: none;
-  padding: 0;
 }

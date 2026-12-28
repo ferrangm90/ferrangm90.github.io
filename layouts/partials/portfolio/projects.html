@@ -30,27 +30,25 @@
                 {{ end }}
               </h3>
 
-              {{ with .description }}
-                <p class="card-text project-desc mb-2">{{ . }}</p>
+              {{ with .readme }}
+                <div class="project-readme-wrapper">
+                  <div class="project-readme-body collapsed">
+                    {{ . | markdownify }}
+                  </div>
+                  <button type="button" class="project-toggle-btn mt-2" onclick="
+                    var body = this.previousElementSibling;
+                    var isCollapsed = body.classList.toggle('collapsed');
+                    this.innerHTML = isCollapsed ? '&#9656; Ver README.md completo' : '&#9662; Ocultar';
+                  ">&#9656; Ver README.md completo</button>
+                </div>
               {{ end }}
 
               {{ with .tags }}
-                <div class="project-tags mt-2 mb-2">
+                <div class="project-tags mt-3">
                   {{ range . }}
                     <span class="project-tag">{{ . }}</span>
                   {{ end }}
                 </div>
-              {{ end }}
-
-              {{ with .readme }}
-                <details class="project-readme-details mt-2">
-                  <summary class="project-readme-summary">
-                    <span class="readme-arrow">&#9656;</span> Ver README.md completo
-                  </summary>
-                  <div class="project-readme-body mt-3">
-                    {{ . | markdownify }}
-                  </div>
-                </details>
               {{ end }}
 
               {{ if .link }}
