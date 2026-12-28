@@ -14,7 +14,7 @@ if token:
     HEADERS["Authorization"] = f"Bearer {token}"
 
 
-def fetch_readme(repo_name):
+def fetch_readme_info(repo_name, max_chars=220):
     readme_url = f"https://api.github.com/repos/{USERNAME}/{repo_name}/readme"
     try:
         req = urllib.request.Request(readme_url, headers=HEADERS)
@@ -22,20 +22,36 @@ def fetch_readme(repo_name):
             data = json.loads(resp.read().decode("utf-8"))
         raw_md = base64.b64decode(data["content"]).decode("utf-8", errors="ignore")
     except Exception:
-        return None, ""
+        return None, None
 
-    
-    lines = raw_md.splitlines()
+    # Sacar el primer "# Título"
     title = None
-    body_lines = []
-    for line in lines:
-        if title is None and re.match(r"^#\s+", line.strip()):
+    for line in raw_md.splitlines():
+        if re.match(r"^#\s+", line.strip()):
             title = re.sub(r"^#\s+", "", line.strip())
-            continue
-        body_lines.append(line)
+            break
 
-    body_md = "\n".join(body_lines).strip()
-    return title, body_md
+    # Limpiar bloques de código, tablas, imágenes, encabezados y fórmulas para un resumen limpio
+    text = re.sub(r"```[\s\S]*?```", "", raw_md)
+    lines = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith(("#", "![", "[![", "---", "***", ">", "|")):
+            continue
+        line = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", line)
+        line = re.sub(r"[*_`]", "", line)
+        if len(line) > 15:
+            lines.append(line)
+        if len(" ".join(lines)) >= max_chars:
+            break
+
+    summary = " ".join(lines) or None
+    if summary and len(summary) > max_chars:
+        summary = summary[:max_chars].rsplit(" ", 1)[0] + "..."
+
+    return title, summary
 
 
 req = urllib.request.Request(URL, headers=HEADERS)
@@ -54,14 +70,14 @@ for repo in repos:
     if not visible_tags and repo.get("language"):
         visible_tags = [repo["language"]]
 
-    readme_title, readme_body = fetch_readme(repo["name"])
+    readme_title, readme_summary = fetch_readme_info(repo["name"])
     title = readme_title or repo["name"]
-    readme_content = readme_body or repo.get("description") or "Sin descripción."
+    description = repo.get("description") or readme_summary or "Sin descripción."
 
     projects.append({
         "title": title,
         "link": repo["html_url"],
-        "readme": readme_content,
+        "description": description,
         "tags": visible_tags
     })
 
